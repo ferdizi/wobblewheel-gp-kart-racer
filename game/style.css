@@ -1,0 +1,136 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(1200px 700px at 50% 20%, #3c096c, #10002b 70%);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: min(1280px, 100vw);
+  aspect-ratio: 16 / 9;
+  max-height: 100vh;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+  background: #2b1055;
+}
+
+#menu, #results {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.hidden { display: none !important; }
+
+.panel {
+  width: min(860px, 94%);
+  max-height: 96%;
+  overflow: auto;
+  background: rgba(16, 12, 38, 0.86);
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-radius: 22px;
+  padding: 26px 34px 22px;
+  text-align: center;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+}
+
+h1 {
+  font-size: clamp(34px, 5.2vw, 58px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #ffd60a;
+  text-shadow: 0 4px 0 #e63946, 0 8px 22px rgba(0, 0, 0, 0.6);
+}
+h1 span { color: #06d6a0; }
+h2 { font-size: 40px; font-weight: 900; color: #ffd60a; }
+h3 {
+  margin: 18px 0 8px;
+  font-size: 15px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.tagline { margin-top: 8px; font-size: 17px; line-height: 1.45; color: rgba(255,255,255,0.92); }
+.sub { margin: 6px 0 14px; color: rgba(255,255,255,0.85); font-size: 16px; }
+.hint { margin-top: 14px; font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,0.8); }
+
+.track-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.track-card {
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08);
+  color: #fff; cursor: pointer; text-align: left;
+  transition: transform 0.12s, border-color 0.12s, background 0.12s;
+}
+.track-card:hover { transform: translateY(-2px); background: rgba(255,255,255,0.15); }
+.track-card.selected { border-color: #ffd60a; background: rgba(255,214,10,0.16); }
+.track-name { font-weight: 900; font-size: 17px; }
+.track-blurb { font-size: 13.5px; line-height: 1.4; color: rgba(255,255,255,0.82); }
+
+.color-row { display: flex; justify-content: center; gap: 10px; }
+.swatch {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.35);
+  cursor: pointer; transition: transform 0.12s;
+}
+.swatch:hover { transform: scale(1.14); }
+.swatch.selected { border-color: #fff; transform: scale(1.18); box-shadow: 0 0 0 3px #ffd60a; }
+
+button.primary {
+  margin-top: 20px;
+  padding: 14px 38px;
+  font-size: 21px; font-weight: 900;
+  color: #370617;
+  background: linear-gradient(180deg, #ffe66d, #ffd60a);
+  border: none; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 6px 0 #e09f00, 0 14px 30px rgba(0,0,0,0.45);
+  transition: transform 0.1s;
+}
+button.primary:hover { transform: translateY(-2px) scale(1.02); }
+button.primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #e09f00; }
+button.big { font-size: 25px; padding: 16px 52px; }
+
+.controls {
+  margin-top: 18px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px;
+  font-size: 14.5px; color: rgba(255,255,255,0.85);
+}
+.controls b { color: #ffd60a; }
+
+.standings { list-style: none; text-align: left; margin: 0 auto; width: min(420px, 90%); }
+.standings li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 14px; margin: 5px 0;
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px; font-size: 17px;
+}
+.standings li.you { background: rgba(255,214,10,0.22); border: 1.5px solid #ffd60a; font-weight: 800; }
+.standings .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; flex: none; }
+.standings .rtime { margin-left: auto; font-variant-numeric: tabular-nums; color: rgba(255,255,255,0.85); }
+
+.row { display: flex; justify-content: center; gap: 14px; }
+.row button:not(.primary) {
+  margin-top: 20px; padding: 14px 30px;
+  font-size: 18px; font-weight: 800;
+  color: #fff; background: rgba(255,255,255,0.14);
+  border: 2px solid rgba(255,255,255,0.35); border-radius: 999px; cursor: pointer;
+}
+.row button:not(.primary):hover { background: rgba(255,255,255,0.24); }

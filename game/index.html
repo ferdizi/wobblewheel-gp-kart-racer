@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wobblewheel GP — Kart Racer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <section id="menu">
+    <div class="panel">
+      <h1>🏎️ WOBBLEWHEEL <span>GP</span></h1>
+      <p class="tagline">Eight racers. Three laps. Drift boosts, comeback items,
+        a shortcut gate on every track — and a finish line you can cross first.</p>
+
+      <h3>Pick your track</h3>
+      <div id="tracks" class="track-row"></div>
+
+      <h3>Pick your kart colour</h3>
+      <div id="colors" class="color-row"></div>
+
+      <button id="startBtn" class="primary big">🏁 Start race</button>
+
+      <div class="controls">
+        <span><b>W / ↑</b> accelerate</span>
+        <span><b>A D / ← →</b> steer</span>
+        <span><b>Shift + steer</b> drift, release for boost</span>
+        <span><b>E / Space / click</b> use item</span>
+        <span><b>S / ↓</b> brake</span>
+        <span><b>P</b> pause · <b>R</b> restart · <b>M</b> mute</span>
+      </div>
+      <p class="hint">Grab the glowing <b>?</b> boxes: leaders get defence, stragglers get
+        the Comet Crown. Thread the teal <b>SHORTCUT</b> arch on the right-hand line
+        to skip ahead. Hit the cyan pads for free boost.</p>
+    </div>
+  </section>
+
+  <section id="results" class="hidden"></section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
